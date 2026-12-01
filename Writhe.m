@@ -44,7 +44,7 @@ figure8 = [4 8 6 2;2 6 3 7;5 1 7 3;1 5 4 8]; % writhe of 0
 %Uses the functions to find the link number
 function l = linknum(L)
 crossings = linkcrossings(L);
-l = writhe(crossings);
+l = 1/2*writhe(crossings);
 end
 
 function crossings = linkcrossings(L)
@@ -88,5 +88,4 @@ end
 end
 
 
-l = linkcrossings([6 10 2 4 11 9;1 3 5 7 8 12;7 5 3 1 12 10;2 4 6 8 9 11])
-linkcrossings(solomon)
+l = linknum(whitehead)

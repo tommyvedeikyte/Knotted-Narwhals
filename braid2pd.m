@@ -1,3 +1,7 @@
+% Uses the braid convention that positive integers refer to positive
+% crossings (vice versa for negative integers) and a value of i refers to a
+% crossing of strand i and strand i+1. Written going from bottom to top.
+
 function pd = br2pd(B)
 % setup
 n = size(B,2);
@@ -73,7 +77,6 @@ while label <= 2*n
     % Checks to see if we are moving to a new link component
     if fin
         fin = 0;
-        orig = strand;
 
         % Adds to the end label to the link component matrix
         linkComps(2,end) = label;
@@ -114,4 +117,4 @@ else
 end
 end
 
-pd = br2pd([-1,2,-1,2,-1])
+pd = br2pd([1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3])
