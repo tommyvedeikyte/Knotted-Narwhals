@@ -36,47 +36,62 @@ y8 = [x2(1)*x4(1)*x6(1) x2(1,2:5) x4(1,2:5) x6(1,2:5)];
 
 Y = [y1;y2;y3;y4;y5;y6;y7;y8];
 poly = [];
+loop = 1;
+counts = [];
+
+function [l,in] = add(l, p)
+a = l(1);
+b = l(end);
+in = 1;
+
+if p(1) == a
+    l = [p(2) , l];
+elseif p(1) == b
+    l = [l, p(2)];
+elseif p(2) == a
+    l = [p(1),l];
+elseif p(2) == b;
+    l = [l, p(1)];
+else
+    in = 0;
+end
+
+end
 
 for k = 1:size(Y,1)
-count = 0;
-y1 = Y(k);
-for i = 2:13
-    l = [];
-    el = y1(i);
-    if rem(i,2) == 0
-        l = [y1(i) y1(i+1)];
-        for j = i+2:13
-            if el == y1(j)
-                if rem(j,2) == 0
-                    l = [y1(j+1) l];
-                else
-                    l = [y1(j-1) l];
+    count = 0;
+    y = Y(k,2:end);
+    while size(y,2) ~= 0
+        loop = 1;
+        l =[];
+        in = 0;
+        while loop
+            if in == 0
+                l = [y(1),y(2)];
+                y(1)=[];
+                y(1)=[];
+            end
+            n = (size(y,2)/2);
+            for i = 1:n
+                [l,in] = add(l,[y(2*i-1),y(2*i)]);
+                if in == 1
+                    y(2*i-1) = [];
+                    y(2*i-1) = [];
                 end
                 if l(1) == l(end)
-                    count = count + 1;
+                    loop = 0;
+                    break
+                end
+                if in == 1
+                    break
                 end
             end
         end
-    else
-        l = [y1(i-1) y1(i)];
-        for j = i+1:13
-            if el == y1(j)
-                if rem(j,2) == 0
-                    l = [l y1(j+1)];
-                else
-                    l = [l y1(j-1)];
-                end
-                if l(1) == l(end)
-                    count = count + 1;
-                end
-            end
-        end
+        count = count + 1;
     end
-end
-factor = count/2 - 1;
-
-poly = [poly y1(1)*(-A^2-A^(-2))^factor];
-
+    factor = count - 1;
+    y = Y(k,1:end);
+    poly = [poly, y(1)]
 end
 
-poly
+counts
