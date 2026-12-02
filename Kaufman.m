@@ -1,19 +1,19 @@
-syms A t
+syms A t                                                     % A is the polynomial and t will be used for the substitution to get the Jones polynomial
 
-%crossings
+% the crossings of the trefoil
 c1 = [2;5;3;6];
 c2 = [4;1;5;2];
 c3 = [6;3;1;4];
 
-Pd = [c1 c2 c3]; %pd code for the trefoil
+Pd = [c1 c2 c3];                                             %pd code for the trefoil as a matrix with each crossing as a column
 [numRows, numCols] = size(Pd);
 
-sp = []; %the matrix of the crossings all split up
+sp = [];                                                     %the matrix of the crossings after they have been smoothed vertically and horizontally. 
 
 for i = 1:numCols
-    sp1 = [A [Pd(1,i) Pd(2,i)] [Pd(3,i) Pd(4,i)]];
+    sp1 = [A [Pd(1,i) Pd(2,i)] [Pd(3,i) Pd(4,i)]];   
     sp2 = [A^(-1) [Pd(1,i) Pd(4,i)] [Pd(2,i) Pd(3,i)]];
-    sp = [sp;[sp1 sp2]];
+    sp = [sp;[sp1 sp2]];                                     %this adds each smoothed crossing to the matrix as a new row in the format (A, path 1, path 2, A^(-1), path 3, path 4)
 end
 
 % The smooth crossings
@@ -24,7 +24,7 @@ x4 = sp(2,6:10);
 x5 = sp(3,1:5);
 x6 = sp(3,6:10);
 
-% Combinations
+% All possible combinations of the crossings - The powers of A are multiplied and made into the first element of each y, and the paths of each crossing follow.
 y1 = [x1(1)*x3(1)*x5(1) x1(1,2:5) x3(1,2:5) x5(1,2:5)]
 y2 = [x1(1)*x3(1)*x6(1) x1(1,2:5) x3(1,2:5) x6(1,2:5)];
 y3 = [x1(1)*x4(1)*x5(1) x1(1,2:5) x4(1,2:5) x5(1,2:5)];
