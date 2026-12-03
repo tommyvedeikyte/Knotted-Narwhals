@@ -88,4 +88,4 @@ end
 end
 
 
-l = linknum(whitehead)
+writhe(hopf)
